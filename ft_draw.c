@@ -6,7 +6,7 @@
 /*   By: tkyaw <tkyaw@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:23:57 by tkyaw             #+#    #+#             */
-/*   Updated: 2026/12/07 22:46:26 by tkyaw            ###   ########.fr       */
+/*   Updated: 2026/12/08 16:05:04 by tkyaw            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,26 @@ void	ft_fill_window(t_data *data, int color)
 int	ft_rgb(int r, int g, int b)
 {
 	return ((r << 16) | (g << 8) | b);
+}
+
+void	ft_put_gradient(t_data *data)
+{
+	int	x;
+	int	y;
+	int r;
+	int b;
+
+	y = 0;
+	while (y < HEIGHT)
+	{
+		b = y * 255 / (HEIGHT - 1);
+		x = 0;
+		while (x < WIDTH)
+		{
+			r = x * 255 / (WIDTH - 1);
+			ft_put_pixel(data, x, y, ft_rgb(r, 0, b));
+			x++;
+		}
+		y++;
+	}
 }

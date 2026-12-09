@@ -6,7 +6,7 @@
 /*   By: tkyaw <tkyaw@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:12:17 by tkyaw             #+#    #+#             */
-/*   Updated: 2026/12/08 19:50:51 by tkyaw            ###   ########.fr       */
+/*   Updated: 2026/12/09 21:23:03 by tkyaw            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,10 @@ int	main(void)
 	//ft_fill_window(&data, ft_rgb(0, 255, 0));
 	ft_put_gradient(&data);
 	//ft_fill_window(&data, ft_rgb(0, 0, 255));
+	ft_scale_vector(ft_vector(1, 2, 3), 2);
+	printf("length (3,4,0) = %.2f\n", ft_length_vector(ft_vector(3, 4, 0)));
+	ft_normalized_vector(ft_vector(3, 4, 0));
+	printf("it's length = %.2f\n", ft_length_vector(ft_normalized_vector(ft_vector(3, 4, 0))));
 	mlx_put_image_to_window(data.mlx, data.win, data.img, 0, 0);
 	mlx_loop(data.mlx);
 	return (0);

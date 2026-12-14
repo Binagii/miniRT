@@ -22,7 +22,7 @@ int	main(void)
 	
 	a = ft_vector(1, 2, 3);
 	b = ft_vector(4, 5, 6);
-	c = ft_sub_vector(b, a);
+	c = ft_sub_vector(a , b);
 	printf("sub vector = (%f, %f, %f)\n", c.x, c.y, c.z);
 
 	data.mlx = mlx_init();
@@ -63,9 +63,12 @@ int	main(void)
 	p = ft_ray_at(r, 5);
 	printf("t = 5 (%.2f, %.2f, %.2f)\n", p.x, p.y, p.z);
 	// hit sphere
-	printf("hit = %d\n", ft_hit_sphere(r, ft_vector(0, 0, 0), 2));
-	printf("miss = %d\n", ft_hit_sphere(r, ft_vector(5, 0, 10), 2));
-	printf("edge = %d\n", ft_hit_sphere(r, ft_vector(2, 0, 10), 2));
+	printf("origin = (%.2f, %.2f, %.2f)  dir = (%.2f, %.2f, %.2f)\n",
+	r.origin.x, r.origin.y, r.origin.z, r.dir.x, r.dir.y, r.dir.z);
+	printf("hit = %.2f\n", ft_hit_sphere(r, ft_vector(0, 0, 10), 2));
+	printf("miss = %.2f\n", ft_hit_sphere(r, ft_vector(5, 0, 10), 2));
+	printf("edge = %.2f\n", ft_hit_sphere(r, ft_vector(2, 0, 10), 2));
+	ft_render(&data);
 	mlx_put_image_to_window(data.mlx, data.win, data.img, 0, 0);
 	mlx_loop(data.mlx);
 	return (0);

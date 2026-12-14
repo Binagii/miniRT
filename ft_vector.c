@@ -27,7 +27,7 @@ t_vec   ft_add_vector(t_vec a, t_vec b)
     return (ft_vector(a.x + b.x, a.y + b.y, a.z + b.z));
 }
 
-t_vec   ft_sub_vector(t_vec b, t_vec a)
+t_vec   ft_sub_vector(t_vec a, t_vec b)
 {
     return (ft_vector(a.x - b.x, a.y - b.y, a.z - b.z));
 }

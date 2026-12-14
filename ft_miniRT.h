@@ -17,6 +17,7 @@
 #include "mlx.h"
 #include <stdlib.h>
 #include <stddef.h>
+#include <math.h>
 
 typedef struct s_data
 {
@@ -36,6 +37,12 @@ typedef	struct s_vec
 	double	z;
 } t_vec;
 
+typedef	struct s_ray
+{
+	t_vec	origin;
+	t_vec	dir;
+} t_ray;
+
 int		ft_key_press(int keycode, t_data *data);
 int		ft_close_window(t_data *data);
 void	ft_put_pixel(t_data *data, int x, int y, int color);
@@ -45,5 +52,12 @@ void	ft_put_gradient(t_data *data);
 t_vec	ft_vector(double x, double y, double z);
 t_vec	ft_add_vector(t_vec a, t_vec b);
 t_vec	ft_sub_vector(t_vec a, t_vec b);
+t_vec	ft_scale_vector(t_vec v, double t);
+double	ft_length_vector(t_vec v);
+t_vec	ft_normalized_vector(t_vec v);
+double	ft_dot_product(t_vec a, t_vec b);
+t_vec	ft_cross_vector(t_vec a, t_vec b);
+t_vec	ft_ray_at(t_ray ray, double t);
+int		ft_hit_sphere(t_ray ray, t_vec center, double radius);
 
 #endif

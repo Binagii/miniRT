@@ -19,7 +19,7 @@ int	main(void)
 	t_vec	a;
 	t_vec	b;
 	t_vec	c;
-
+	
 	a = ft_vector(1, 2, 3);
 	b = ft_vector(4, 5, 6);
 	c = ft_sub_vector(b, a);
@@ -47,6 +47,25 @@ int	main(void)
 	printf("length (3,4,0) = %.2f\n", ft_length_vector(ft_vector(3, 4, 0)));
 	ft_normalized_vector(ft_vector(3, 4, 0));
 	printf("it's length = %.2f\n", ft_length_vector(ft_normalized_vector(ft_vector(3, 4, 0))));
+	printf("same = %.2f\n", ft_dot_product(ft_vector(1, 0, 0), ft_vector(1, 0, 0)));
+	printf(" prep = %.2f\n", ft_dot_product(ft_vector(1, 0, 0), ft_vector(0, 1, 0)));
+	printf(" negative = %.2f\n", ft_dot_product(ft_vector(1, 0, 0), ft_vector(-1, 0, 0)));
+	c = ft_cross_vector(ft_vector(1, 0, 0), ft_vector(0, 1, 0));
+	printf("x cross y = (%.2f, %.2f, %.2f)\n", c.x, c.y, c.z);
+	t_vec	d;
+	d = ft_cross_vector(ft_vector(0, 1, 0), ft_vector(1, 0, 0));
+	printf("y cross x = (%.2f, %.2f, %.2f)\n", d.x, d.y, d.z);
+	printf("check = %.2f\n", ft_dot_product(ft_cross_vector(ft_vector(1, 2, 3), ft_vector(4, 5, 6)), ft_vector(1, 2, 3)));
+	t_vec	p;
+	t_ray	r;
+	r.origin = ft_vector(0, 0, 0);
+	r.dir = ft_vector(0, 0, 1);
+	p = ft_ray_at(r, 5);
+	printf("t = 5 (%.2f, %.2f, %.2f)\n", p.x, p.y, p.z);
+	// hit sphere
+	printf("hit = %d\n", ft_hit_sphere(r, ft_vector(0, 0, 0), 2));
+	printf("miss = %d\n", ft_hit_sphere(r, ft_vector(5, 0, 10), 2));
+	printf("edge = %d\n", ft_hit_sphere(r, ft_vector(2, 0, 10), 2));
 	mlx_put_image_to_window(data.mlx, data.win, data.img, 0, 0);
 	mlx_loop(data.mlx);
 	return (0);

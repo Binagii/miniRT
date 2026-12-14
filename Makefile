@@ -21,7 +21,7 @@ MLX		= $(MLX_DIR)/libmlx.a
 INCLUDES	= -I . -I $(MLX_DIR)
 LIBS		= -L $(MLX_DIR) -lmlx -lXext -lX11 -lm
 
-SRCS		= main.c ft_event.c ft_draw.c
+SRCS		= main.c ft_event.c ft_draw.c ft_vector.c ft_vector_1.c ft_ray.c ft_sphere.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)

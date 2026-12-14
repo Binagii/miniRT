@@ -39,5 +39,5 @@ t_vec   ft_scale_vector(t_vec v, double t)
 
 double  ft_length_vector(t_vec v)
 {
-    return (sqrt(v.x + v.y + v.z));
+    return (sqrt(v.x * v.x + v.y * v.y + v.z * v.z));
 }

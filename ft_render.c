@@ -39,11 +39,23 @@ void    ft_render(t_data *data)
         {
             t = ft_hit_sphere(ft_pixel_ray(x, y), ft_vector(0, 0, 10), 2);
             if (t > 0)
-                ft_put_pixel(data, x, y, ft_rgb(255, 0, 0));
+                ft_put_pixel(data, x, y, ft_shade());
             else
                 ft_put_pixel(data, x, y, ft_rgb(0, 0, 0));
             x++;
         }
         y++;
     }
+}
+
+int ft_shade(void)
+{
+    int     r;
+    int     g;
+    int     b;
+
+    r = 255 * 0.2 * (255 / 255.0);
+    g = 0 * 0.2  * (255 / 255.0);
+    b = 0 * 0.2  * (255 / 255.0);
+    return (ft_rgb(r, g, b));
 }

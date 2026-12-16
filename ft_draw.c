@@ -43,6 +43,22 @@ int	ft_rgb(int r, int g, int b)
 	return ((r << 16) | (g << 8) | b);
 }
 
+int	ft_normal_color(t_ray ray, double t, t_vec center)
+{
+	t_vec	hit_point;
+	t_vec	normal;
+	int		r;
+	int		g;
+	int		b;
+
+	hit_point = ft_ray_at(ray, t);
+	normal = ft_normalized_vector(ft_sub_vector(hit_point, center));
+	r = (normal.x + 1) * 0.5 * 255;
+	g = (normal.y + 1) * 0.5 * 255;
+	b = (normal.z + 1) * 0.5 * 255;
+	return (ft_rgb(r, g, b));
+}
+
 void	ft_put_gradient(t_data *data)
 {
 	int	x;

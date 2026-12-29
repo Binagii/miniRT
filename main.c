@@ -68,6 +68,12 @@ int	main(void)
 	printf("hit = %.2f\n", ft_hit_sphere(r, ft_vector(0, 0, 10), 2));
 	printf("miss = %.2f\n", ft_hit_sphere(r, ft_vector(5, 0, 10), 2));
 	printf("edge = %.2f\n", ft_hit_sphere(r, ft_vector(2, 0, 10), 2));
+	// hit plane
+	printf("wall ahead = %.2f\n", ft_hit_plane(r, ft_vector(0, 0, 10), ft_vector(0, 0, -1)));
+	printf("wall behind = %.2f\n", ft_hit_plane(r, ft_vector(0, 0, -10), ft_vector(0, 0, 1)));
+	printf("floor parallel = %.2f\n", ft_hit_plane(r, ft_vector(0, -2, 0), ft_vector(0, 1, 0)));
+	r.dir = ft_normalized_vector(ft_vector(0, -1, 1));
+	printf("floor down = %.2f\n", ft_hit_plane(r, ft_vector(0, -2, 0), ft_vector(0, 1, 0)));
 	ft_render(&data);
 	mlx_put_image_to_window(data.mlx, data.win, data.img, 0, 0);
 	mlx_loop(data.mlx);

@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <math.h>
+# define EPSILON 0.000001
 
 typedef struct s_data
 {
@@ -58,6 +59,12 @@ t_vec	ft_normalized_vector(t_vec v);
 double	ft_dot_product(t_vec a, t_vec b);
 t_vec	ft_cross_vector(t_vec a, t_vec b);
 t_vec	ft_ray_at(t_ray ray, double t);
-int		ft_hit_sphere(t_ray ray, t_vec center, double radius);
+double	ft_hit_sphere(t_ray ray, t_vec center, double radius);
+t_ray	ft_pixel_ray(int x, int y);
+void	ft_render(t_data *data);
+int		ft_shade(t_ray ray, double t);
+double	ft_diffuse(t_ray ray, double t);
+double	ft_hit_plane(t_ray ray, t_vec point, t_vec normal);
+int		ft_pixel_color(t_ray ray);
 
 #endif
